@@ -7,7 +7,7 @@ cask "linkmeter" do
   desc "Compare download mirrors and estimate transfer times"
   homepage "https://linkmeter.moramadan.com/"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "LinkMeter.app"
 
