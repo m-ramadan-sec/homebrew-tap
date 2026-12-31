@@ -1,6 +1,6 @@
 cask "linkmeter" do
-  version "1.5.1"
-  sha256 "583989a47a7b608d476c1ed927f53f55e32ec152318fe3005152fb8277855cf2"
+  version "1.6.0"
+  sha256 "0e325959bed1a3e945d1f74db0dda216d33cfe9209b2aef5e9e1797bd36297e8"
 
   url "https://github.com/m-ramadan-sec/LinkMeter/releases/download/v#{version}/LinkMeter-#{version}-macOS.zip"
   name "LinkMeter"

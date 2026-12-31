@@ -1,6 +1,6 @@
 # Homebrew tap for LinkMeter
 
-[LinkMeter](https://linkmeter.moramadan.com/) compares download mirrors on macOS 13 or later. This project-maintained tap installs the universal desktop app from the [GitHub release](https://github.com/m-ramadan-sec/LinkMeter/releases/tag/v1.5.1). The separate command-line client is available there too.
+[LinkMeter](https://linkmeter.moramadan.com/) compares download mirrors on macOS 13 or later. This project-maintained tap installs the universal desktop app from the [GitHub release](https://github.com/m-ramadan-sec/LinkMeter/releases/tag/v1.6.0). The separate command-line client is available there too.
 
 ## Install
 
