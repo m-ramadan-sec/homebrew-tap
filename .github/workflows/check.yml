@@ -1,0 +1,54 @@
+name: Check cask
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  cask:
+    name: Validate LinkMeter cask
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check syntax without installing the cask
+        run: ruby -c Casks/linkmeter.rb
+      - name: Match the download URL and SHA-256 to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import subprocess
+          from pathlib import Path
+
+          text = Path("Casks/linkmeter.rb").read_text()
+
+          def field(key):
+              values = re.findall(rf'^\s*{key}\s+"([^"\n]+)"\s*$', text, re.M)
+              if len(values) != 1:
+                  raise SystemExit(f"Expected exactly one {key}")
+              return values[0]
+
+          version = field("version")
+          if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+              raise SystemExit("Invalid version")
+          repo = "m-ramadan-sec/LinkMeter"
+          release = json.loads(subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/releases/tags/v{version}"]
+          ))
+          name = f"LinkMeter-{version}-macOS.zip"
+          url = field("url").replace("#{version}", version)
+          expected = f"https://github.com/{repo}/releases/download/v{version}/{name}"
+          if release["draft"] or release["prerelease"] or url != expected:
+              raise SystemExit("Expected the stable LinkMeter macOS download")
+          matches = [item for item in release["assets"] if item["browser_download_url"] == url]
+          if len(matches) != 1 or matches[0]["digest"] != "sha256:" + field("sha256"):
+              raise SystemExit("Release asset or checksum mismatch")
+          print(f"Verified the published URL and SHA-256 for {name}")
+          PY
